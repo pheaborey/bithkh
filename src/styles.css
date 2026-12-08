@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Be Vietnam Pro", "Kantumruy Pro", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--c-bg);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-surface: var(--c-surface);
+  --color-sunken: var(--c-sunken);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-accent-fg: var(--c-accent-fg);
+  --color-danger: var(--c-danger);
+  --color-warn: var(--c-warn);
+}
+
+:root,
+[data-theme="light"] {
+  --c-bg: #f3efe6;
+  --c-fg: #1b2430;
+  --c-muted: #5c6a78;
+  --c-surface: #fffdf8;
+  --c-sunken: #e8e0d2;
+  --c-line: #ddd4c4;
+  --c-accent: #0e6b5c;
+  --c-accent-fg: #f3faf8;
+  --c-danger: #9c2f2f;
+  --c-warn: #8a5a12;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --c-bg: #10161c;
+  --c-fg: #f0eadf;
+  --c-muted: #b3aa9c;
+  --c-surface: #1a232c;
+  --c-sunken: #0d1318;
+  --c-line: #31404c;
+  --c-accent: #3dbea8;
+  --c-accent-fg: #06241e;
+  --c-danger: #ffb4b4;
+  --c-warn: #e7c27a;
+  color-scheme: dark;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--c-bg);
+    color: var(--c-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  ::selection {
+    background: var(--c-accent);
+    color: var(--c-accent-fg);
+  }
+}
+
+.nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  [data-theme="dark"] {
+    background: white !important;
+    color: black !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+  }
+}
